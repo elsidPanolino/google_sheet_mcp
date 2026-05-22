@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { google } from "googleapis";
 import { createServer } from "http";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";

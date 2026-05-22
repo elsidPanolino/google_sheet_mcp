@@ -219,9 +219,13 @@ server.tool(
   "Create a new Google Spreadsheet. Returns the spreadsheet ID for use with other tools.",
   {
     title: z.string().describe("Spreadsheet title"),
+    folderId: z
+      .string()
+      .optional()
+      .describe("Google Drive folder ID to create the spreadsheet in"),
   },
-  handler(async ({ title }) => {
-    return client.createSpreadsheet(title);
+  handler(async ({ title, folderId }) => {
+    return client.createSpreadsheet(title, folderId);
   })
 );
 

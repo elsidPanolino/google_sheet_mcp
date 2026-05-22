@@ -131,11 +131,28 @@ export class AppsScriptClient {
 
   // --- Sheets ---
 
-  async createSpreadsheet(title) {
+  async createSpreadsheet(title, folderId) {
     const res = await this.sheets.spreadsheets.create({
       requestBody: { properties: { title } },
     });
+    if (folderId) {
+      await this.moveToFolder(res.data.spreadsheetId, folderId);
+    }
     return res.data;
+  }
+
+  async moveToFolder(fileId, folderId) {
+    const file = await this.drive.files.get({
+      fileId,
+      fields: "parents",
+    });
+    const previousParents = (file.data.parents || []).join(",");
+    await this.drive.files.update({
+      fileId,
+      addParents: folderId,
+      removeParents: previousParents,
+      fields: "id,parents",
+    });
   }
 
   async getSpreadsheetInfo(spreadsheetId) {
